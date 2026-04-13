@@ -1,0 +1,49 @@
+{
+    "name": "kyzegs/mtls-bundle",
+    "description": "A reusable Symfony bundle for mTLS (mutual TLS) client-certificate authentication.",
+    "type": "symfony-bundle",
+    "license": "MIT",
+    "keywords": ["symfony", "mtls", "tls", "security", "authentication", "certificate"],
+    "authors": [
+        {
+            "name": "Kyzegs",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "symfony/config": "^6.4|^7.0",
+        "symfony/dependency-injection": "^6.4|^7.0",
+        "symfony/http-foundation": "^6.4|^7.0",
+        "symfony/http-kernel": "^6.4|^7.0",
+        "symfony/security-http": "^6.4|^7.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "symfony/framework-bundle": "^6.4|^7.0",
+        "symfony/security-bundle": "^6.4|^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kyzegs\\MTLSBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kyzegs\\MTLSBundle\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "symfony/flex": true
+        }
+    },
+    "extra": {
+        "symfony": {
+            "require": "^6.4|^7.0"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
