@@ -20,10 +20,7 @@ final class MTLSAuthenticationException extends AuthenticationException
 
     public static function invalidVerificationStatus(?string $status): self
     {
-        return new self(sprintf(
-            'Invalid client certificate verification status: "%s".',
-            $status ?? 'null',
-        ));
+        return new self(sprintf('Invalid client certificate verification status: "%s".', $status ?? 'null'));
     }
 
     public static function invalidCertificate(): self

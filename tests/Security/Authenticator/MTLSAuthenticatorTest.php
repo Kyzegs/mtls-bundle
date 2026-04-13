@@ -26,9 +26,9 @@ use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPasspor
 
 final class MTLSAuthenticatorTest extends TestCase
 {
-    private const CERT_KEY   = 'SSL_CLIENT_CERT';
+    private const CERT_KEY = 'SSL_CLIENT_CERT';
     private const VERIFY_KEY = 'SSL_CLIENT_VERIFY';
-    private const ATTR_KEY   = '_mtls_certificate';
+    private const ATTR_KEY = '_mtls_certificate';
 
     private CertificateExtractor $extractor;
     private CertificateParser $parser;
@@ -38,9 +38,9 @@ final class MTLSAuthenticatorTest extends TestCase
     protected function setUp(): void
     {
         $this->extractor = new CertificateExtractor(self::CERT_KEY, self::VERIFY_KEY);
-        $this->parser    = new CertificateParser();
+        $this->parser = new CertificateParser();
         $this->validator = new CertificateValidator(['SUCCESS']);
-        $this->resolver  = $this->createMock(CertificateUserResolverInterface::class);
+        $this->resolver = $this->createMock(CertificateUserResolverInterface::class);
     }
 
     // ─── Helpers ─────────────────────────────────────────────────────────────
@@ -68,7 +68,7 @@ final class MTLSAuthenticatorTest extends TestCase
     private function validRequest(): Request
     {
         return $this->requestWith([
-            self::CERT_KEY   => CertificateFixtures::basicPem(),
+            self::CERT_KEY => CertificateFixtures::basicPem(),
             self::VERIFY_KEY => 'SUCCESS',
         ]);
     }
@@ -78,9 +78,7 @@ final class MTLSAuthenticatorTest extends TestCase
         $certificate = CertificateFixtures::parsedCertificate(commonName: $commonName);
         $user = new MTLSUser($commonName ?? 'serial-fallback', $certificate);
 
-        $this->resolver
-            ->method('resolve')
-            ->willReturn($user);
+        $this->resolver->method('resolve')->willReturn($user);
 
         return $user;
     }
@@ -192,7 +190,7 @@ final class MTLSAuthenticatorTest extends TestCase
     {
         $authenticator = $this->createAuthenticator();
         $request = $this->requestWith([
-            self::CERT_KEY   => CertificateFixtures::basicPem(),
+            self::CERT_KEY => CertificateFixtures::basicPem(),
             self::VERIFY_KEY => 'FAILED',
         ]);
 
@@ -237,7 +235,7 @@ final class MTLSAuthenticatorTest extends TestCase
     {
         $authenticator = $this->createAuthenticator();
         $request = $this->requestWith([
-            self::CERT_KEY   => 'not-a-valid-pem-string',
+            self::CERT_KEY => 'not-a-valid-pem-string',
             self::VERIFY_KEY => 'SUCCESS',
         ]);
 
@@ -250,9 +248,7 @@ final class MTLSAuthenticatorTest extends TestCase
     #[Test]
     public function authenticate_throws_when_user_resolver_returns_null(): void
     {
-        $this->resolver
-            ->method('resolve')
-            ->willReturn(null);
+        $this->resolver->method('resolve')->willReturn(null);
 
         $authenticator = $this->createAuthenticator();
 
@@ -283,10 +279,7 @@ final class MTLSAuthenticatorTest extends TestCase
     public function on_authentication_success_returns_null_to_continue_the_request(): void
     {
         $authenticator = $this->createAuthenticator();
-        $token = new UsernamePasswordToken(
-            new MTLSUser('id', CertificateFixtures::parsedCertificate()),
-            'main',
-        );
+        $token = new UsernamePasswordToken(new MTLSUser('id', CertificateFixtures::parsedCertificate()), 'main');
 
         $response = $authenticator->onAuthenticationSuccess($this->validRequest(), $token, 'main');
 

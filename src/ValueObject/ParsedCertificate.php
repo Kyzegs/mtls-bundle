@@ -18,8 +18,7 @@ final class ParsedCertificate
         public readonly ?string $serialNumber,
         public readonly array $subjectAltNames,
         public readonly ?string $commonName,
-    ) {
-    }
+    ) {}
 
     public function subjectValue(string $key): mixed
     {

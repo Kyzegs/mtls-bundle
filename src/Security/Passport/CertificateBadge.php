@@ -19,8 +19,7 @@ final class CertificateBadge implements BadgeInterface
 
     public function __construct(
         private readonly ParsedCertificate $certificate,
-    ) {
-    }
+    ) {}
 
     public function getCertificate(): ParsedCertificate
     {

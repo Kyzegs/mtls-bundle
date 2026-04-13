@@ -16,8 +16,7 @@ final class MTLSUser implements UserInterface
         private readonly string $userIdentifier,
         private readonly ParsedCertificate $certificate,
         private readonly array $roles = ['ROLE_MTLS'],
-    ) {
-    }
+    ) {}
 
     public function getUserIdentifier(): string
     {

@@ -40,10 +40,7 @@ final class MTLSAuthenticationExceptionTest extends TestCase
     {
         $exception = MTLSAuthenticationException::invalidVerificationStatus('FAILED');
 
-        $this->assertSame(
-            'Invalid client certificate verification status: "FAILED".',
-            $exception->getMessage(),
-        );
+        $this->assertSame('Invalid client certificate verification status: "FAILED".', $exception->getMessage());
     }
 
     #[Test]
@@ -51,10 +48,7 @@ final class MTLSAuthenticationExceptionTest extends TestCase
     {
         $exception = MTLSAuthenticationException::invalidVerificationStatus(null);
 
-        $this->assertSame(
-            'Invalid client certificate verification status: "null".',
-            $exception->getMessage(),
-        );
+        $this->assertSame('Invalid client certificate verification status: "null".', $exception->getMessage());
     }
 
     #[Test]
@@ -62,10 +56,7 @@ final class MTLSAuthenticationExceptionTest extends TestCase
     {
         $exception = MTLSAuthenticationException::invalidVerificationStatus('');
 
-        $this->assertSame(
-            'Invalid client certificate verification status: "".',
-            $exception->getMessage(),
-        );
+        $this->assertSame('Invalid client certificate verification status: "".', $exception->getMessage());
     }
 
     #[Test]

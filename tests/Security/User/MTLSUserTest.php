@@ -48,11 +48,7 @@ final class MTLSUserTest extends TestCase
     #[Test]
     public function it_accepts_custom_roles(): void
     {
-        $user = new MTLSUser(
-            'client-id',
-            CertificateFixtures::parsedCertificate(),
-            ['ROLE_MTLS', 'ROLE_API'],
-        );
+        $user = new MTLSUser('client-id', CertificateFixtures::parsedCertificate(), ['ROLE_MTLS', 'ROLE_API']);
 
         $this->assertSame(['ROLE_MTLS', 'ROLE_API'], $user->getRoles());
     }

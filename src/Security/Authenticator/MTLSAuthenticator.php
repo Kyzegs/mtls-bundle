@@ -45,8 +45,7 @@ final class MTLSAuthenticator extends AbstractAuthenticator
         private readonly CertificateUserResolverInterface $userResolver,
         #[Autowire(param: 'mtls.request_attribute_certificate')]
         private readonly string $requestAttributeCertificate,
-    ) {
-    }
+    ) {}
 
     /**
      * This authenticator applies whenever the bundle is enabled AND the incoming
@@ -87,29 +86,27 @@ final class MTLSAuthenticator extends AbstractAuthenticator
         $badge->markResolved();
 
         return new SelfValidatingPassport(
-            new UserBadge(
-                $user->getUserIdentifier(),
-                static fn (): UserInterface => $user,
-            ),
+            new UserBadge($user->getUserIdentifier(), static fn(): UserInterface => $user),
             [$badge],
         );
     }
 
-    public function onAuthenticationSuccess(Request $request, $token, string $firewallName): ?Response
-    {
+    public function onAuthenticationSuccess(
+        Request $request,
+        #[\SensitiveParameter]
+        $token,
+        string $firewallName,
+    ): ?Response {
         // Return null to allow the request to continue to the controller.
         return null;
     }
 
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response
     {
-        return new JsonResponse(
-            [
-                'type' => 'https://tools.ietf.org/html/rfc8705',
-                'title' => 'mTLS authentication failed',
-                'detail' => $exception->getMessageKey(),
-            ],
-            Response::HTTP_UNAUTHORIZED,
-        );
+        return new JsonResponse([
+            'type' => 'https://tools.ietf.org/html/rfc8705',
+            'title' => 'mTLS authentication failed',
+            'detail' => $exception->getMessageKey(),
+        ], Response::HTTP_UNAUTHORIZED);
     }
 }

@@ -36,10 +36,7 @@ final class DefaultCertificateUserResolverTest extends TestCase
     #[Test]
     public function it_falls_back_to_serial_number_when_common_name_is_null(): void
     {
-        $certificate = CertificateFixtures::parsedCertificate(
-            commonName: null,
-            serialNumber: 'DEADBEEF01',
-        );
+        $certificate = CertificateFixtures::parsedCertificate(commonName: null, serialNumber: 'DEADBEEF01');
 
         $user = $this->resolver->resolve($certificate);
 
@@ -61,10 +58,7 @@ final class DefaultCertificateUserResolverTest extends TestCase
     #[Test]
     public function common_name_takes_precedence_over_serial_number(): void
     {
-        $certificate = CertificateFixtures::parsedCertificate(
-            commonName: 'preferred-cn',
-            serialNumber: 'AABBCCDD',
-        );
+        $certificate = CertificateFixtures::parsedCertificate(commonName: 'preferred-cn', serialNumber: 'AABBCCDD');
 
         $user = $this->resolver->resolve($certificate);
 

@@ -30,12 +30,8 @@ final class CertificateParser
             return null;
         }
 
-        $subject = $this->normalizeDn(
-            is_array($data['subject'] ?? null) ? $data['subject'] : [],
-        );
-        $issuer = $this->normalizeDn(
-            is_array($data['issuer'] ?? null) ? $data['issuer'] : [],
-        );
+        $subject = $this->normalizeDn(is_array($data['subject'] ?? null) ? $data['subject'] : []);
+        $issuer = $this->normalizeDn(is_array($data['issuer'] ?? null) ? $data['issuer'] : []);
 
         $serialNumber = is_string($data['serialNumberHex'] ?? null)
             ? $data['serialNumberHex']
@@ -75,9 +71,11 @@ final class CertificateParser
         ];
 
         foreach ($longToShort as $long => $short) {
-            if (!isset($dn[$short]) && isset($dn[$long])) {
-                $dn[$short] = $dn[$long];
+            if (!(!isset($dn[$short]) && isset($dn[$long]))) {
+                continue;
             }
+
+            $dn[$short] = $dn[$long];
         }
 
         return $dn;
@@ -100,7 +98,7 @@ final class CertificateParser
         preg_match_all('/([a-zA-Z]+):([^,]+)/', $subjectAltName, $matches, PREG_SET_ORDER);
 
         /** @var array<string, list<string>> $result */
-        $result = array_reduce(
+        return array_reduce(
             $matches,
             static function (array $carry, array $match): array {
                 $type = trim($match[1]);
@@ -113,7 +111,5 @@ final class CertificateParser
             },
             [],
         );
-
-        return $result;
     }
 }

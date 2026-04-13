@@ -77,11 +77,11 @@ final class CertificateValidatorTest extends TestCase
     public static function provideInvalidStatuses(): array
     {
         return [
-            'FAILED status'  => ['FAILED'],
-            'NONE status'    => ['NONE'],
-            'empty string'   => [''],
-            'lowercase'      => ['success'],
-            'mixed case'     => ['Success'],
+            'FAILED status' => ['FAILED'],
+            'NONE status' => ['NONE'],
+            'empty string' => [''],
+            'lowercase' => ['success'],
+            'mixed case' => ['Success'],
             'arbitrary text' => ['certificate_expired'],
         ];
     }

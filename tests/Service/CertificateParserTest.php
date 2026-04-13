@@ -36,7 +36,7 @@ final class CertificateParserTest extends TestCase
 
         $result = $this->parser->parse($pem);
 
-        $this->assertSame($pem, $result->pem);
+        $this->assertSame($pem, $result?->pem);
     }
 
     #[Test]
@@ -44,7 +44,7 @@ final class CertificateParserTest extends TestCase
     {
         $result = $this->parser->parse(CertificateFixtures::basicPem());
 
-        $this->assertSame('Test Client', $result->commonName);
+        $this->assertSame('Test Client', $result?->commonName);
     }
 
     #[Test]
@@ -71,8 +71,8 @@ final class CertificateParserTest extends TestCase
     {
         $result = $this->parser->parse(CertificateFixtures::basicPem());
 
-        $this->assertNotNull($result->serialNumber);
-        $this->assertIsString($result->serialNumber);
+        $this->assertNotNull($result?->serialNumber);
+        $this->assertIsString($result?->serialNumber);
     }
 
     // ─── Subject Alternative Names ───────────────────────────────────────────
@@ -82,7 +82,7 @@ final class CertificateParserTest extends TestCase
     {
         $result = $this->parser->parse(CertificateFixtures::sanPem());
 
-        $this->assertNotEmpty($result->subjectAltNames);
+        $this->assertNotEmpty($result?->subjectAltNames);
     }
 
     #[Test]
@@ -114,7 +114,7 @@ final class CertificateParserTest extends TestCase
     {
         $result = $this->parser->parse(CertificateFixtures::basicPem());
 
-        $this->assertSame([], $result->subjectAltNames);
+        $this->assertSame([], $result?->subjectAltNames);
     }
 
     // ─── Invalid input — unhappy paths ────────────────────────────────────────
@@ -146,9 +146,7 @@ final class CertificateParserTest extends TestCase
     #[Test]
     public function it_returns_null_for_a_pem_with_corrupted_base64_data(): void
     {
-        $result = $this->parser->parse(
-            "-----BEGIN CERTIFICATE-----\n!!!NOT_BASE64!!!\n-----END CERTIFICATE-----",
-        );
+        $result = $this->parser->parse("-----BEGIN CERTIFICATE-----\n!!!NOT_BASE64!!!\n-----END CERTIFICATE-----");
 
         $this->assertNull($result);
     }

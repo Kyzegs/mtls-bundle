@@ -41,10 +41,7 @@ final class CertificateFixtures
             'private_key_type' => OPENSSL_KEYTYPE_RSA,
         ]);
 
-        $csr = openssl_csr_new(
-            ['CN' => 'Test Client', 'O' => 'Test Org', 'C' => 'NL'],
-            $key,
-        );
+        $csr = openssl_csr_new(['CN' => 'Test Client', 'O' => 'Test Org', 'C' => 'NL'], $key);
 
         $cert = openssl_csr_sign($csr, null, $key, 365);
         openssl_x509_export($cert, $pem);
@@ -76,11 +73,7 @@ final class CertificateFixtures
             'private_key_type' => OPENSSL_KEYTYPE_RSA,
         ]);
 
-        $csr = openssl_csr_new(
-            ['CN' => 'SAN Client', 'O' => 'Test Org', 'C' => 'NL'],
-            $key,
-            ['config' => $configFile],
-        );
+        $csr = openssl_csr_new(['CN' => 'SAN Client', 'O' => 'Test Org', 'C' => 'NL'], $key, ['config' => $configFile]);
 
         $cert = openssl_csr_sign($csr, null, $key, 365, [
             'config' => $configFile,

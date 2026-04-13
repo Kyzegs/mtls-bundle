@@ -28,9 +28,6 @@ final class DefaultCertificateUserResolver implements CertificateUserResolverInt
             return null;
         }
 
-        return new MTLSUser(
-            userIdentifier: $identifier,
-            certificate: $certificate,
-        );
+        return new MTLSUser(userIdentifier: $identifier, certificate: $certificate);
     }
 }

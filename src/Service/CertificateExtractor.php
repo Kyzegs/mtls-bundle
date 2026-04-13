@@ -18,8 +18,7 @@ final class CertificateExtractor
         private readonly string $certificateServerKey,
         #[Autowire(param: 'mtls.verify_server_key')]
         private readonly string $verifyServerKey,
-    ) {
-    }
+    ) {}
 
     /**
      * Extract the raw PEM-encoded certificate string from the request server vars.

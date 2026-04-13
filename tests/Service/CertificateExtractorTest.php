@@ -96,9 +96,9 @@ final class CertificateExtractorTest extends TestCase
     {
         return [
             'single space' => [' '],
-            'tab'          => ["\t"],
-            'newline'      => ["\n"],
-            'mixed'        => ["  \t\n  "],
+            'tab' => ["\t"],
+            'newline' => ["\n"],
+            'mixed' => ["  \t\n  "],
         ];
     }
 
@@ -106,7 +106,7 @@ final class CertificateExtractorTest extends TestCase
     public function extract_pem_throws_when_server_variable_is_an_integer(): void
     {
         // Symfony's ParameterBag stores server variables; simulate a non-string.
-        $request = $this->requestWith(['SSL_CLIENT_CERT' => 12345]);
+        $request = $this->requestWith(['SSL_CLIENT_CERT' => 12_345]);
 
         $this->expectException(MTLSAuthenticationException::class);
 
