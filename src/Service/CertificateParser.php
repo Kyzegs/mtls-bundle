@@ -30,8 +30,12 @@ final class CertificateParser
             return null;
         }
 
-        $subject = is_array($data['subject'] ?? null) ? $data['subject'] : [];
-        $issuer = is_array($data['issuer'] ?? null) ? $data['issuer'] : [];
+        $subject = $this->normalizeDn(
+            is_array($data['subject'] ?? null) ? $data['subject'] : [],
+        );
+        $issuer = $this->normalizeDn(
+            is_array($data['issuer'] ?? null) ? $data['issuer'] : [],
+        );
 
         $serialNumber = is_string($data['serialNumberHex'] ?? null)
             ? $data['serialNumberHex']
@@ -47,6 +51,36 @@ final class CertificateParser
             subjectAltNames: $this->parseSubjectAltNames($data['extensions']['subjectAltName'] ?? null),
             commonName: $commonName,
         );
+    }
+
+    /**
+     * OpenSSL may return either RFC 4514 short keys (CN, O, …) or long names
+     * (commonName, organizationName, …) depending on version. Expose both by
+     * filling missing short keys from their long equivalents.
+     *
+     * @param array<string, mixed> $dn
+     *
+     * @return array<string, mixed>
+     */
+    private function normalizeDn(array $dn): array
+    {
+        /** @var array<string, string> $longToShort */
+        $longToShort = [
+            'commonName' => 'CN',
+            'organizationName' => 'O',
+            'organizationalUnitName' => 'OU',
+            'countryName' => 'C',
+            'stateOrProvinceName' => 'ST',
+            'localityName' => 'L',
+        ];
+
+        foreach ($longToShort as $long => $short) {
+            if (!isset($dn[$short]) && isset($dn[$long])) {
+                $dn[$short] = $dn[$long];
+            }
+        }
+
+        return $dn;
     }
 
     /**

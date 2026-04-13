@@ -10,8 +10,6 @@ use Kyzegs\MTLSBundle\Service\CertificateParser;
 use Kyzegs\MTLSBundle\Service\CertificateValidator;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
-use function Symfony\Component\DependencyInjection\Loader\Configurator\param;
-
 return static function (ContainerConfigurator $container): void {
     $services = $container->services()
         ->defaults()
@@ -19,15 +17,9 @@ return static function (ContainerConfigurator $container): void {
         ->autoconfigure()
         ->private();
 
-    $services->set(CertificateExtractor::class)
-        ->arg('$certificateServerKey', param('mtls.certificate_server_key'))
-        ->arg('$verifyServerKey', param('mtls.verify_server_key'));
-
+    $services->set(CertificateExtractor::class);
     $services->set(CertificateParser::class);
-
-    $services->set(CertificateValidator::class)
-        ->arg('$allowedVerifyValues', param('mtls.allowed_verify_values'));
-
+    $services->set(CertificateValidator::class);
     $services->set(DefaultCertificateUserResolver::class);
 
     // Alias the interface to the default implementation.
@@ -37,7 +29,5 @@ return static function (ContainerConfigurator $container): void {
     $services->alias(CertificateUserResolverInterface::class, DefaultCertificateUserResolver::class)
         ->public();
 
-    $services->set(MTLSAuthenticator::class)
-        ->arg('$enabled', param('mtls.enabled'))
-        ->arg('$requestAttributeCertificate', param('mtls.request_attribute_certificate'));
+    $services->set(MTLSAuthenticator::class);
 };

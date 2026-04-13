@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kyzegs\MTLSBundle\Service;
 
 use Kyzegs\MTLSBundle\Exception\MTLSAuthenticationException;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 
 use function is_string;
@@ -13,7 +14,9 @@ use function trim;
 final class CertificateExtractor
 {
     public function __construct(
+        #[Autowire(param: 'mtls.certificate_server_key')]
         private readonly string $certificateServerKey,
+        #[Autowire(param: 'mtls.verify_server_key')]
         private readonly string $verifyServerKey,
     ) {
     }

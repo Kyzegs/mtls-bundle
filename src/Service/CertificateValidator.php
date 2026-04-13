@@ -6,6 +6,8 @@ namespace Kyzegs\MTLSBundle\Service;
 
 use Kyzegs\MTLSBundle\Exception\MTLSAuthenticationException;
 
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+
 use function in_array;
 
 final class CertificateValidator
@@ -14,6 +16,7 @@ final class CertificateValidator
      * @param list<string> $allowedVerifyValues
      */
     public function __construct(
+        #[Autowire(param: 'mtls.allowed_verify_values')]
         private readonly array $allowedVerifyValues,
     ) {
     }

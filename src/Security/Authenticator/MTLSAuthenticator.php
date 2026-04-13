@@ -10,6 +10,7 @@ use Kyzegs\MTLSBundle\Security\Passport\CertificateBadge;
 use Kyzegs\MTLSBundle\Service\CertificateExtractor;
 use Kyzegs\MTLSBundle\Service\CertificateParser;
 use Kyzegs\MTLSBundle\Service\CertificateValidator;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -36,11 +37,13 @@ use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPasspor
 final class MTLSAuthenticator extends AbstractAuthenticator
 {
     public function __construct(
+        #[Autowire(param: 'mtls.enabled')]
         private readonly bool $enabled,
         private readonly CertificateExtractor $extractor,
         private readonly CertificateParser $parser,
         private readonly CertificateValidator $validator,
         private readonly CertificateUserResolverInterface $userResolver,
+        #[Autowire(param: 'mtls.request_attribute_certificate')]
         private readonly string $requestAttributeCertificate,
     ) {
     }
